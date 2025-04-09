@@ -1,4 +1,4 @@
-### Install qucomp application
+### Install application
 
 The latest available release is `qucomp-0.1.0`
 
