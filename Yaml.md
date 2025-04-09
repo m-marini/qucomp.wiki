@@ -110,6 +110,19 @@ E.g.: A `Z` gate applied to qubit `2`
 
 ## Two Qubits Gate
 
+### CNOT- Control Not
+
+Flips the state of data qubit if the control qubit is |1>
+
+E.g.: A `CNOT` gate applied to qubit `0` controlled by qubit `2`
+
+```yaml
+---
+  - gate: cnot
+    control: 2
+    data: 0
+```
+
 ### SWAP - Swap
 
 Swap the state of two qubits
