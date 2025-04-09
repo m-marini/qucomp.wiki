@@ -16,16 +16,73 @@ gates:
 
 The available gates are
 
-### I Identity
+### H - Hadamard
+
+The `H` gate keeps changes the status of a qubit transforming
+
+| -In | Out |
+|-----|-----|
+| /0> | /+> |
+| /1> | /-> |
+
+E.g.: A Hadamard gate applied to qubit `2`
+
+```yaml
+---
+  - gate: h
+    qubit: 2
+```
+
+### I - Identity
 
 The `I` gate keeps unchanged the status of the selected bit.
 
-E.g.
-A identity gate applied to qubit `2`
+E.g.: An identity gate applied to qubit `2`
 
 ```yaml
 ---
   - gate: i
+    qubit: 2
+```
+
+### X - Not
+
+The `X` gate flips the status of a qubit transforming
+
+| -In | Out |
+|-----|-----|
+| /0> | /1> |
+| /1> | /0> |
+
+E.g.: A `X` gate applied to qubit `2`
+
+```yaml
+---
+  - gate: x
+    qubit: 2
+```
+
+### Y - Rotate Y axis
+
+Equivalent to a $\pi$ radian rotation about the Y axis.
+
+E.g.: A `Y` gate applied to qubit `2`
+
+```yaml
+---
+  - gate: y
+    qubit: 2
+```
+
+### Z - Rotate Z axis
+
+Equivalent to a $\pi$ radian rotation about the Z axis.
+
+E.g.: A `Z` gate applied to qubit `2`
+
+```yaml
+---
+  - gate: z
     qubit: 2
 ```
 
