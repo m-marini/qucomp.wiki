@@ -45,6 +45,31 @@ E.g.: An identity gate applied to qubit `2`
     qubit: 2
 ```
 
+### S - Rotate Z axis
+
+Equivalent to a $\frac{\pi}{2}$ radian rotation about the Z axis.
+
+E.g.: A `S` gate applied to qubit `2`
+
+```yaml
+---
+  - gate: s
+    qubit: 2
+```
+
+
+### T - Rotate Z axis
+
+Equivalent to a $\frac{\pi}{4}$ radian rotation about the Z axis.
+
+E.g.: A `T` gate applied to qubit `2`
+
+```yaml
+---
+  - gate: t
+    qubit: 2
+```
+
 ### X - Not
 
 The `X` gate flips the status of a qubit transforming
