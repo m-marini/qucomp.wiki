@@ -12,9 +12,7 @@ gates:
     qubits: [ 1, 2 ]
 ```
 
-## Gate
-
-The available gates are
+## Single Qubit Gate
 
 ### H - Hadamard
 
@@ -56,7 +54,6 @@ E.g.: A `S` gate applied to qubit `2`
   - gate: s
     qubit: 2
 ```
-
 
 ### T - Rotate Z axis
 
@@ -109,6 +106,20 @@ E.g.: A `Z` gate applied to qubit `2`
 ---
   - gate: z
     qubit: 2
+```
+
+## Two Qubits Gate
+
+### SWAP - Swap
+
+Swap the state of two qubits
+
+E.g.: A `SWAP` gate applied to qubits `2` and `1`
+
+```yaml
+---
+  - gate: swap
+    qubits: [1 2]
 ```
 
 ---
