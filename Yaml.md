@@ -135,5 +135,18 @@ E.g.: A `SWAP` gate applied to qubits `2` and `1`
     qubits: [1 2]
 ```
 
+### CCNOT- Control Control Not (Toffoli)
+
+Flips the state of data qubit if both the control qubits are |1>
+
+E.g.: A `CCNOT` gate applied to qubit `0` controlled by qubits `1` and `2`
+
+```yaml
+---
+  - gate: ccnot
+    controls: [1, 2]
+    data: 0
+```
+
 ---
 _Release 0.1.0_
