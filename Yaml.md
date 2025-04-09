@@ -135,6 +135,8 @@ E.g.: A `SWAP` gate applied to qubits `2` and `1`
     qubits: [1 2]
 ```
 
+## Three Qubits Gate
+
 ### CCNOT- Control Control Not (Toffoli)
 
 Flips the state of data qubit if both the control qubits are |1>
