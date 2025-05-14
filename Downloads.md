@@ -26,4 +26,4 @@ To run the application you need the Java Runtime Environment 21 installed.
 - [`qucomp-0.1.0-bin.zip`](https://github.com/m-marini/qucomp/releases/download/0.1.0/qucomp-0.1.0-bin.zip)
 
 ---
-_Release 0.1.1_
+_Release 0.1.2_
