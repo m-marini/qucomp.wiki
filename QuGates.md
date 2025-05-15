@@ -123,5 +123,24 @@ E.g.: A `CCNOT` gate applied to qubit `0` controlled by qubits `1` and `2`
 ccnot(0, 1, 2)
 ```
 
+## Syntax
+
+```bnf
+<gates>       ::= <gate> <opt-gate>
+<opt-gate>    ::= <gate> | ""
+<gate>       ::= <unary-gate> | <swap-gate> | <cnot-gate> | <ccnot-gate>
+<unary-gate>  ::= <unary-id> "(" <data_bit> ")"
+<swap-gate>   ::= "swap" "(" <data-bit> "," <data-bit> ")"
+<cnot-gate>   ::= "cnot" "(" <data-bit> "," <control-bit> ")"
+<ccnot-gate>  ::= "ccnot" "(" <data-bit> "," <control-bit> "," <control-bit> ")"
+<unary-id>    ::= "i" | "h" | "x" | "y" | "z" | "s" | "t"
+<data_bit>    ::= <number>
+<control_bit> ::= <number>
+<number>      ::= <digit> <opt-digit>
+<digit>       ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+<opt-digit>   ::= <digit> | ""
+```
+
+
 ---
 _Release 0.2.0_
