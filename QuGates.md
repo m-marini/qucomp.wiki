@@ -169,18 +169,28 @@ cnot(1,0)
 ## Syntax
 
 ```bnf
-<gates>       ::= <gate> <gate-opt>
-<opt-gate>    ::= <gate> <opt-gate> | ""
-<gate>       ::= <unary-gate> | <swap-gate> | <cnot-gate> | <ccnot-gate>
+<gates>       ::= <gate> <opt-gates>
+<opt-gates>   ::= <gate> <opt-gates> | ""
+
+<gate>        ::= <unary-gate> | <swap-gate> | <cnot-gate> | <ccnot-gate>
+
 <unary-gate>  ::= <unary-id> "(" <data_bit> ")"
+
 <swap-gate>   ::= "swap" "(" <data-bit> "," <data-bit> ")"
+
 <cnot-gate>   ::= "cnot" "(" <data-bit> "," <control-bit> ")"
+
 <ccnot-gate>  ::= "ccnot" "(" <data-bit> "," <control-bit> "," <control-bit> ")"
+
 <unary-id>    ::= "i" | "h" | "x" | "y" | "z" | "s" | "t"
+
 <data_bit>    ::= <number>
+
 <control_bit> ::= <number>
+
 <number>      ::= <digit> <opt-number>
 <opt-number>  ::= <digit> <opt-number> | ""
+
 <digit>       ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 ```
 
