@@ -123,6 +123,49 @@ E.g.: A `CCNOT` gate applied to qubit `0` controlled by qubits `1` and `2`
 ccnot(0, 1, 2)
 ```
 
+## Comment
+
+The comment are defined as in standard C language:
+- Double slash `//` declare a comment text to the end of line
+- The sequence `/*` is the start of a comment that completes with the sequence `*/`
+
+```
+i(0) // Single line comment
+i(1) /* block comment */ i(2)
+
+/*
+  Multi line comment
+ */
+```
+
+
+## Example
+
+The half adder circuit
+
+```
+In 0 ---c---c-----------c--- Out 0
+        |   |           |
+In 1 ---c---X---c---c---X--- Out 1
+        |       |   |
+In 2 -----------c---X------- Out 2 Sum (In 0 + In 1)
+        |       |
+In 3 ---X-------X----------- Out 1 Carry
+```
+
+is described by
+
+```
+/*
+ * Half adder
+ */
+ccnot(3,0,1)
+cnot(1,0)
+ccnot(3,1,2)
+cnot(2,1)
+cnot(1,0)
+```
+
 ## Syntax
 
 ```bnf
