@@ -4,7 +4,7 @@ To run **Qucomp** you need the Java 21 runtime environment installed.
 
 The application installable file are available in [[Downloads|Downloads]]
 
-The quantum circuit is described with ... file that can be loaded into the apps.
+The quantum circuit is described with [[QuGates|QuGates]] file that can be loaded into the apps.
 
 The application allow to set the input qubits status and shows the result state of quantum circuit computing.
 
