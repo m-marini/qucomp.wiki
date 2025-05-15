@@ -1,4 +1,4 @@
-The quantum circuit is describe with an text file as a sequence of gates from input to output.
+The quantum circuit is describe with a text file as a sequence of gates from input to output.
 
 E.g.
 
