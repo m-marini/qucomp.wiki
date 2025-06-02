@@ -11,8 +11,8 @@ The following is the BNF syntax of qu language
 <code-unit> ::= <statement> | <code-unit>
 
 <statement> ::= <clear-stm>
-              | <assign-stm>
-              | <exp-stm>
+                | <assign-stm>
+                | <exp-stm>
 
 <clear-stm> ::= "clear" "(" ")" ";"
 
@@ -23,56 +23,69 @@ The following is the BNF syntax of qu language
 <exp> ::= <add-exp>
 
 <add-exp> ::= <multiply-exp>
-           | <add-exp> "+" <multiply-exp>
-           | <add-exp> "-" <multiply-exp>
+              | <add-exp> "+" <multiply-exp>
+              | <add-exp> "-" <multiply-exp>
 
 <multiply-exp> ::= <cross-exp>
-           | <multiply-exp> "*" <cross-exp>
-           | <multiply-exp> "/" <cross-exp>
+                  | <multiply-exp> "*" <cross-exp>
+                  | <multiply-exp> "/" <cross-exp>
 
 
 <cross-exp> ::= <unary-exp>
-           | <cross-exp> "x" <unary-exp>
+                | <cross-exp> "x" <unary-exp>
 
 <unary-exp> ::= <dagger-exp>
-              | "+" <unary-exp>
-              | "-" <unary-exp>
+                | "+" <unary-exp>
+                | "-" <unary-exp>
 
 <dagger-exp> ::= <primary-exp>
-               | <dagger-exp> "^"
+                 | <dagger-exp> "^"
 
 <primary-exp> ::= "i"
-                | "pi"
-                | "e"
-                | <int-literal>
-                | <real-literal>
-                | <bra-exp>
-                | <ket-exp>
-                | <function-exp>
-                | <identifier>
-                | "(" <exp> ")"
+                  | "pi"
+                  | "e"
+                  | <int-literal>
+                  | <real-literal>
+                  | <bra-exp>
+                  | <ket-exp>
+                  | <function-exp>
+                  | <identifier>
+                  | "(" <exp> ")"
 
 <bra-exp> ::= "<" "+" "|"
-           |  "<" "-" "|"
-           |  "<" "i" "|"
-           |  "<" "-i" "|"
-           |  "<" <exp> "|"
+              |  "<" "-" "|"
+              |  "<" "i" "|"
+              |  "<" "-i" "|"
+              |  "<" <exp> "|"
 
 <bra-exp> ::= "<" "+" "|"
-           |  "<" "-" "|"
-           |  "<" "i" "|"
-           |  "<" "-i" "|"
-           |  "<" <exp> "|"
+              |  "<" "-" "|"
+              |  "<" "i" "|"
+              |  "<" "-i" "|"
+              |  "<" <exp> "|"
 
 <ket-exp> ::= "|" "+" ">"
-           |  "|" "-" ">"
-           |  "|" "i" ">"
-           |  "|" "-i" ">"
-           |  "|" <exp> ">"
+              |  "|" "-" ">"
+              |  "|" "i" ">"
+              |  "|" "-i" ">"
+              |  "|" <exp> ">"
 
 <function-exp> ::= <function-id> "(" <args-exp>? ")"
 
-<function-id> ::= "sqrt" | "I" | "H" | "S" | "T" | "X" | "Y" | "Z" | "SWAP" | "CNOT" | "CCNOT" | "ary" | "sim" | "eps"
+<function-id> ::= "sqrt"
+                  | "I"
+                  | "H"
+                  | "S"
+                  | "T"
+                  | "X"
+                  | "Y"
+                  | "Z"
+                  | "SWAP"
+                  | "CNOT"
+                  | "CCNOT"
+                  | "ary"
+                  | "sim"
+                  | "eps"
 
 <args-exp> ::= <exp>
              | <args-exp> "," <exp>
