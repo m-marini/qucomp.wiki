@@ -116,7 +116,7 @@ The argument of the function is the bit index to apply the identity and defines 
 
 Some functions generate basic matrices that are needed to construct all other matrices.
 
-### Elementary cell
+### Elementary matrix
 
 ```qu
 ary(2,2);
@@ -148,10 +148,12 @@ sim(1,2);
 [ 0.0, 0.0, 0.0, 0.0
   0.0, 0.0, 1.0, 0.0
   0.0, 1.0, 0.0, 0.0
-  0.0, 0.0, 0.0, 0.0 ]*/
+  0.0, 0.0, 0.0, 0.0 ]
+*/
 ```
-The `sim` function generates the simmetric base matrix in which only the cell (i, j) and cell (j,i) has the value one while the others are zero.
-By linearly combining the simmetric cell matrices it is possible to obtain any simmetric matrix.
+The `sim` function generates the symmetric base matrix in which only the cell (i, j) and cell (j,i) has the value one while the others are zero.
+Symmetric matrices are matrices that have the property that `cell(i, j) = cell(j, i)`
+By linearly combining the symmetric cell matrices it is possible to obtain any symmetric matrix.
 
 ```qu
 sim(2,2) + 2 * sim(1,3) + 3 * sim(0,2);
@@ -160,7 +162,42 @@ sim(2,2) + 2 * sim(1,3) + 3 * sim(0,2);
   0.0, 0.0, 0.0, 2.0
   3.0, 0.0, 1.0, 0.0
   0.0, 2.0, 0.0, 0.0 ]
+*/
+```
+By linearly combining the cell matrices it is possible to obtain any matrix.
 
+```qu
+ary(2,2) + 2 * ary(1,0);
+/*
+[ 0.0, 0.0, 0.0, 0.0
+  2.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 1.0, 0.0
+  0.0, 0.0, 0.0, 0.0 ]
+*/
+```
+
+### Antisymmetric Base Matrix
+
+```qu
+eps(1,2);
+/*
+[ 0.0, 0.0,  0.0, 0.0
+  0.0, 0.0, -1.0, 0.0
+  0.0, 1.0,  0.0, 0.0
+  0.0, 0.0,  0.0, 0.0 ]
+*/
+```
+The `eps` function generates the antisymmetric base matrix in which only the cell (i, j) and cell (j, i) has the value one or minus one while the others are zero.
+Antisymmetric matrices are matrices that have the property that `cell(i, j) = -cell(j, i)`
+By linearly combining the antisymmetric cell matrices it is possible to obtain any antisymmetric matrix.
+
+```qu
+eps(1,2) + 2 * eps(1,3) + 3 * eps(0,2);
+/*
+[  0.0,  0.0,  3.0, 0.0
+   0.0,  0.0, -1.0, 2.0
+  -3.0,  1.0,  0.0, 0.0
+   0.0, -2.0,  0.0, 0.0 ]
 */
 ```
 
