@@ -236,6 +236,21 @@ H(0) * |0>; // |+> = (0.70710677) |0> + (0.70710677) |1>
 X(1) * |1>; // |-> = (0.70710677) |0> + (-0.70710677) |1>
 ```
 
+### Y Gate
+
+```qu
+Y(0);
+/*
+[ 0.0,  -i
+    i, 0.0 ]
+*/
+```
+The matrix applies a change in the state transforming state of i-th qubit from `|0>` to `i |1>` and `|1>` to `-i |0>`
+```qu 
+Y(0) * |0>; // (i) |1>
+Y(1) * |1>; // (-i) |0>
+```
+
 
 
 ## Syntax
