@@ -49,6 +49,40 @@ The language also recognizes simplified expressions of multi-qubit states using 
 // ... etc.
 ```
 
+## Operators
+
+Let's continue with the use of operators.
+
+The language uses basic algebraic binary operators such as `+`, `-` for addition or subtraction, `*`, `/` for multiplication and division and the operator `x` that we have already seen for the vector product.
+
+Three natural constants are also defined, such as the imaginary unit `i`, the constant `pi` (3.1415927) and Euler's number `e` (2.7182817).
+
+These operators allow us to construct any state of a system of qubits.
+
+```qu
+0.5 * |0> + 0.5 * |1> + 0.5 * i * |2> + 0.5 * |3>;
+
+```
+
+Then there are two unary operators prefixed `+` and `-` and a postfix `^` dagger.
+
+The dagger operator calculates the conjugate transpose matrix thus allowing to transform a ket expression into a bra and vice versa.
+
+```qu
+|0>^; // (1.0) <0|
+|1>^; // (1.0) <1|
+|i>^; // (0.70710677) <0| + (-0.70710677 i) <1|
+```
+
+Of course the language allows to define bra operators in a similar way to ket so there are equivalent bra expressions
+```qu
+<0|;   // (1.0) <0|
+<1|;   //  (1.0) <1|
+<+|;   // (0.70710677) <0| + (0.70710677) <1|
+<-|;   // (0.70710677) <0| + (-0.70710677) <1|
+<i|;   // (0.70710677) <0| + (-0.70710677 i) <1|
+<-i|;  // (0.70710677) <0| + (0.70710677 i) <1|
+```
 
 ## Syntax
 
