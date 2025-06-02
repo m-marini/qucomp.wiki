@@ -217,7 +217,7 @@ X(0);
 The matrix applies a change in the state by inverting the state of i-th bit so
 ```qu
 X(0) * |0>; // (1.0) |1>
-X(1) * |1>; // (1.0) |0>
+X(0) * |1>; // (1.0) |0>
 ```
 
 ### H Gate (Hadamard)
@@ -233,7 +233,7 @@ H(0);
 The matrix applies a change in the state transforming state of i-th qubit from `|0>` to `|+>` and `|1>` to `|->`
 ```qu 
 H(0) * |0>; // |+> = (0.70710677) |0> + (0.70710677) |1>
-X(1) * |1>; // |-> = (0.70710677) |0> + (-0.70710677) |1>
+H(0) * |1>; // |-> = (0.70710677) |0> + (-0.70710677) |1>
 ```
 
 ### Y Gate
@@ -248,10 +248,23 @@ Y(0);
 The matrix applies a change in the state transforming state of i-th qubit from `|0>` to `i |1>` and `|1>` to `-i |0>`
 ```qu 
 Y(0) * |0>; // (i) |1>
-Y(1) * |1>; // (-i) |0>
+Y(0) * |1>; // (-i) |0>
 ```
 
+### Z Gate
 
+```qu
+Z(0);
+/*
+[ 1.0,  0.0
+  0.0, -1.0 ]
+*/
+```
+The matrix applies a change in the state transforming state of i-th qubit from `|+>` to `|->` and `|->` to `|+>`
+```qu 
+Z(0) * |+>; // |-> = (0.70710677) |0> + (0.70710677) |1>
+Z(0) * |->; // |+> = (0.70710677) |0> + (-0.70710677) |1>
+```
 
 ## Syntax
 
