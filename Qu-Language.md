@@ -114,6 +114,31 @@ The I function generates the identity matrix which leaves the states of all the 
 It is a square matrix with diagonal values to 1 and oher to 0.
 The argument of the function is the bit index to apply the identity and defines the size of the identity matrix 2^(i+1).
 
+Some functions generate basic matrices that are needed to construct all other matrices.
+
+### Elementary cell
+
+```qu
+ary(2,2);
+/*
+[ 0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 1.0
+  0.0, 0.0, 0.0, 0.0 ]
+*/
+```
+The `ary `function generates the matrix in which only the cell (i, j) has the value one while the others are zero.
+By linearly combining the cell matrices it is possible to obtain any matrix.
+
+```qu
+ary(2,2) + 2 * ary(1,0);
+/*
+[ 0.0, 0.0, 0.0, 0.0
+  2.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 1.0, 0.0
+  0.0, 0.0, 0.0, 0.0 ]
+*/
+```
 
 ## Syntax
 
