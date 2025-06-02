@@ -266,6 +266,22 @@ Z(0) * |+>; // |-> = (0.70710677) |0> + (0.70710677) |1>
 Z(0) * |->; // |+> = (0.70710677) |0> + (-0.70710677) |1>
 ```
 
+
+### S Gate
+
+```qu
+S(0);
+/*
+[ 1.0, 0.0
+  0.0,   i ]
+*/
+```
+The matrix applies a change in the state transforming state of i-th qubit from `|->` to `|-i>` and `|+>` to `|i>`
+```qu 
+S(0) * |->; // |-> = (0.70710677) |0> + (-0.70710677 i) |1>
+S(0) * |+>; // |+> = (0.70710677) |0> + (0.70710677 i) |1>
+```
+
 ## Syntax
 
 The following is the BNF syntax of qu language
