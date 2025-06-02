@@ -52,6 +52,31 @@ The following is the BNF syntax of qu language
                 | <identifier>
                 | "(" <exp> ")"
 
+<bra-exp> ::= "<" "+" "|"
+           |  "<" "-" "|"
+           |  "<" "i" "|"
+           |  "<" "-i" "|"
+           |  "<" <exp> "|"
+
+<bra-exp> ::= "<" "+" "|"
+           |  "<" "-" "|"
+           |  "<" "i" "|"
+           |  "<" "-i" "|"
+           |  "<" <exp> "|"
+
+<ket-exp> ::= "|" "+" ">"
+           |  "|" "-" ">"
+           |  "|" "i" ">"
+           |  "|" "-i" ">"
+           |  "|" <exp> ">"
+
+<function-exp> ::= <function-id> "(" <args-exp>? ")"
+
+<function-id> ::= "sqrt" | "I" | "H" | "S" | "T" | "X" | "Y" | "Z" | "SWAP" | "CNOT" | "CCNOT" | "ary" | "sim" | "eps"
+
+<args-exp> ::= <exp>
+             | <args-exp> "," <exp>
+
 ```
 
 ---
