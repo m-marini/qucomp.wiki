@@ -1,6 +1,33 @@
 The qu language is used to simulate quantum computing.
 
-The language allows to define qubits, quantum gates and handle the linear algebra of quantum computing
+The language allows to define qubits, quantum gates and handle the linear algebra of quantum computing.
+
+## Qubit States
+
+Let's start from the expression of a single qubit, qu language uses the notation bra ket so the state of a qubit is defined by a ket
+
+```qu
+let a = |0>;
+let b = |1>;
+```
+the command assigns the value `|0>` to the variable `a` and the value `|1>` to the variable `b`.
+
+The qu language define also the standard kets of a single qubit.
+
+```qu
+/*
+ * This is a comment
+ */
+|0>;   // (1.0) |0>
+|1>;   //  (1.0) |1>
+|+>;   // (0.70710677) |0> + (0.70710677) |1>
+|->;   // (0.70710677) |0> + (-0.70710677) |1>
+|i>;   // (0.70710677) |0> + (0.70710677 i) |1>
+|-i>;  // (0.70710677) |0> + (-0.70710677 i) |1>
+```
+from the example we can see the use of C-style comments in the code using `// ...` or '`/* ... */`'
+
+
 
 
 ## Syntax
