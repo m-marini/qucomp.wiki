@@ -13,7 +13,6 @@ let b = |1>;
 the command assigns the value `|0>` to the variable `a` and the value `|1>` to the variable `b`.
 
 The qu language define also the standard kets of a single qubit.
-
 ```qu
 /*
  * This is a comment
@@ -27,7 +26,27 @@ The qu language define also the standard kets of a single qubit.
 ```
 from the example we can see the use of C-style comments in the code using `// ...` or '`/* ... */`'
 
+## Multi-qubits states
 
+The state of a multi-qubits system is defined as the vector product of states of the individual qubits.
+
+In the qu language the vector product of two qubits is performed by the operator `x`  which produces a ket with all possible states.
+```qu
+|0> x |0>; // (1.) |0>
+|0> x |1>; // (1.) |1>
+|1> x |0>; // (1.) |2>
+|1> x |1>; // (1.) |3>
+```
+
+The language also recognizes simplified expressions of multi-qubit states using binary base notation.
+```qu
+|2>; // |1> x |0>
+|3>; // |1> x |1>
+|4>; // |1> x |0> x |0>
+|5>; // |1> x |0> x |1>
+|6>; // |1> x |1> x |0>
+|7>; // |1> x |1> x |1>
+```
 
 
 ## Syntax
