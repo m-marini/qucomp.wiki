@@ -46,6 +46,7 @@ The language also recognizes simplified expressions of multi-qubit states using 
 |5>; // |1> x |0> x |1>
 |6>; // |1> x |1> x |0>
 |7>; // |1> x |1> x |1>
+// ... etc.
 ```
 
 
