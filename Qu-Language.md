@@ -190,6 +190,8 @@ eps(1,2) + 2 * eps(1,3) + 3 * eps(0,2);
 
 Let us now see the quantum gates implemented in qu through transformation matrix generation functions.
 
+[Ref. Quantum gates](https://en.wikipedia.org/wiki/Quantum_logic_gate)
+
 The first basic quantum gate is I or identity.
 ```qu
 I(1);
@@ -266,7 +268,6 @@ Z(0) * |+>; // |-> = (0.70710677) |0> + (0.70710677) |1>
 Z(0) * |->; // |+> = (0.70710677) |0> + (-0.70710677) |1>
 ```
 
-
 ### S Gate
 
 ```qu
@@ -276,10 +277,26 @@ S(0);
   0.0,   i ]
 */
 ```
-The matrix applies a change in the state transforming state of i-th qubit from `|->` to `|-i>` and `|+>` to `|i>`
+The matrix applies a change in the state transforming state of i-th qubit from `|0>` to `|0>` and `|1>` to `|i>`.
+
 ```qu 
-S(0) * |->; // |-> = (0.70710677) |0> + (-0.70710677 i) |1>
-S(0) * |+>; // |+> = (0.70710677) |0> + (0.70710677 i) |1>
+S(0) * |0>; // (1.0) |0>
+S(0) * |1>; // (i) |1>
+```
+
+### T Gate
+
+```qu
+T(0);
+/*
+[ 1.0,                      0.0
+  0.0, 0.70710677 +0.70710677 i ]
+*/
+```
+The matrix applies a change in the state transforming state of i-th qubit from `|0>` to `|0>` and `|+>` to `(0.70710677 + 0.70710677 i) |1>`
+```qu 
+T(0) * |0>; // (1.0) |0> + (-0.70710677 i) |1>
+T(0) * |1>; // (0.70710677 + 0.70710677 i) |1>
 ```
 
 ## Syntax
@@ -372,4 +389,4 @@ The following is the BNF syntax of qu language
 ```
 
 ---
-_Release 0.3.0_
+_Release 0.3.0
