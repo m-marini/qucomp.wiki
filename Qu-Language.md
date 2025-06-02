@@ -140,6 +140,31 @@ ary(2,2) + 2 * ary(1,0);
 */
 ```
 
+### Symmetric Base Matrix
+
+```qu
+sim(1,2);
+/*
+[ 0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 1.0, 0.0
+  0.0, 1.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0 ]*/
+```
+The `sim` function generates the simmetric base matrix in which only the cell (i, j) and cell (j,i) has the value one while the others are zero.
+By linearly combining the simmetric cell matrices it is possible to obtain any simmetric matrix.
+
+```qu
+sim(2,2) + 2 * sim(1,3) + 3 * sim(0,2);
+/*
+[ 0.0, 0.0, 3.0, 0.0
+  0.0, 0.0, 0.0, 2.0
+  3.0, 0.0, 1.0, 0.0
+  0.0, 2.0, 0.0, 0.0 ]
+
+*/
+```
+
+
 ## Syntax
 
 The following is the BNF syntax of qu language
