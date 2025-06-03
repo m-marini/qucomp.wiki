@@ -312,8 +312,25 @@ SWAP(0, 1) * (|a> x |b) = |b> x |a>
 ### CNOT 
 
 Controlled NOT CNOT(data, control).
+```qu
+CNOT(0, 1);
+/*
+*/
+```
 
-The matrix applies a change in the state inverting the state of data qubit if the state of control qubit is |1>
+The matrix applies a change in the state inverting the state of data qubit if the state of control qubit is |1> so if right qubit 0 is the data and left qubit 1 is the control we have 
+CNOT(0, 1) * (|0> x |0>) = |0> x |0>
+CNOT(0, 1) * (|0> x |1>) = |0> x |1>
+CNOT(0, 1) * (|1> x |0>) = |1> x |1>
+CNOT(0, 1) * (|1> x |1>) = |1> x |0>
+
+### CCNOT Torffoli Gate
+
+CCNOT(data, control, control) Control control NOT or Toffoli gate.
+This is a three bit gate.
+
+The matrix applies a change in the state inverting the state of data qubit if both the control bit states are |1>
+
 
 ## Syntax
 
