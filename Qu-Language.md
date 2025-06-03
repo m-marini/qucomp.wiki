@@ -597,4 +597,4 @@ The following is the BNF syntax of qu language
 ```
 
 ---
-_Release 0.3.0
+_Release 0.3.1
