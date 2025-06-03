@@ -432,6 +432,23 @@ sqrt(4); // 2.0
 sqrt(-1); // i
 ```
 
+# Variables
+
+The qu language supports variable storing values such as integer, complex number or matrices.
+
+The value of variable is assigned with assignment statement `let` and can be used in expression by using the variable identifier.
+
+```qu
+let a = 1; // store 1 into variable a
+a + 2;     // read variable value (1) a and add 2
+           // 3
+```
+
+The command `clear` allows to clear all the variables.
+```qu
+clear();
+```
+
 ## Syntax
 
 The following is the BNF syntax of qu language
