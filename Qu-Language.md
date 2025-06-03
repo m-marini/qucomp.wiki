@@ -28,9 +28,9 @@ from the example we can see the use of C-style comments in the code using `// ..
 
 ## Multi-qubits states
 
-The state of a multi-qubits system is defined as the vector product of states of the individual qubits.
+The state of a multi-qubits system is defined as the tensor product of states of the individual qubits.
 
-In the qu language the vector product of two qubits is performed by the operator `x`  which produces a ket with all possible states.
+In the qu language the tensor product of two qubits is performed by the operator `x`  which produces a ket with all possible states.
 ```qu
 |0> x |0>; // (1.) |0>
 |0> x |1>; // (1.) |1>
@@ -53,7 +53,7 @@ The language also recognizes simplified expressions of multi-qubit states using 
 
 Let's continue with the use of operators.
 
-The language uses basic algebraic binary operators such as `+`, `-` for addition or subtraction, `*`, `/` for multiplication and division and the operator `x` that we have already seen for the vector product.
+The language uses basic algebraic binary operators such as `+`, `-` for addition or subtraction, `*`, `/` for multiplication and division and the operator `x` that we have already seen for the tensor product.
 
 Three natural constants are also defined, such as the imaginary unit `i`, the constant `pi` (3.1415927) and Euler's number `e` (2.7182817).
 
@@ -394,7 +394,7 @@ The row (bra) and column (ket) matrices are extended while keeping the addition 
 */
 ```
 
-The square matrices are extended while keeping the transformation operations of the additional qubits valid, and then they are extended by left-multiplying vectorially by the identity matrix of size equal to the number of missing qubit states.
+The square matrices are extended while keeping the transformation operations of the additional qubits valid, and then they are extended by left-multiplying tensorly by the identity matrix of size equal to the number of missing qubit states.
 
 ```qu
 Z(0) * X(1);
