@@ -479,7 +479,7 @@ Z(0) * X(1);
 */
 ```
 
-### Functions
+## Functions
 
 The language that implements the square root function of complex numbers;
 
