@@ -360,6 +360,62 @@ CCNOT(0, 1, 2) * (|1> x |1> x |0>); // |1> x |1> x |1>
 CCNOT(0, 1, 2) * (|1> x |1> x |1>); // |1> x |1> x |0>
 ```
 
+### Qubit Projection
+
+`qubit0(index, numBits)` generate the matrix for projection along a specific qubit for `|0>` state.
+
+```qu
+qubit0(0, 2);
+/*
+[ 1.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 1.0, 0.0
+  0.0, 0.0, 0.0, 0.0 ]
+*/
+qubit0(1, 2);
+/*
+[ 1.0, 0.0, 0.0, 0.0
+  0.0, 1.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0 ]
+*/
+```
+
+`qubit1(index, numBits)` generate the matrix for projection along a specific qubit for `|1>` state.
+
+```qu
+qubit1(0, 2);
+/*
+[ 1.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 1.0, 0.0
+  0.0, 0.0, 0.0, 0.0 ]
+*/
+qubit11(1, 2);
+/*
+[ 1.0, 0.0, 0.0, 0.0
+  0.0, 1.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0 ]
+*/
+```
+
+The matrix is ​​used to extract only the states corresponding to the specific state of a given qubit.
+
+This is useful for calculating the probability of a state of a given qubit in multi-qubit systems since
+the probability to have the i-th qubit to state |0> is `<a| * qubit0(1, n) * |a>`
+
+```qu
+let b0 = |0>;
+let b1 = |+>;
+let ket = b1 x b0;
+
+let p00 = ket^ * qubit0(0, 2) * ket; // 1
+let p10 = ket^ * qubit1(0, 2) * ket; // 0
+let p01 = ket^ * qubit0(1, 2) * ket; // 0.5
+let p11 = ket^ * qubit1(1, 2) * ket; // 0.5
+```
+
 ### Circuit composition
 
 Now we have all the elements to compose quantum circuits
@@ -532,6 +588,8 @@ The following is the BNF syntax of qu language
                   | "ary"
                   | "sim"
                   | "eps"
+                  | "qubit0"
+                  | "qubit1"
 
 <args-exp> ::= <exp>
              | <args-exp> "," <exp>
