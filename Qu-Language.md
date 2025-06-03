@@ -432,7 +432,7 @@ sqrt(4); // 2.0
 sqrt(-1); // i
 ```
 
-# Variables
+## Variables
 
 The qu language supports variable storing values such as integer, complex number or matrices.
 
