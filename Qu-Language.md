@@ -299,6 +299,22 @@ T(0) * |0>; // (1.0) |0> + (-0.70710677 i) |1>
 T(0) * |1>; // (0.70710677 + 0.70710677 i) |1>
 ```
 
+### SWAP
+
+```QU
+SWAP(0, 1);
+/*
+*/
+```
+The matrix applies a change in the state swapping the state of two qubits so
+SWAP(0, 1) * (|a> x |b) = |b> x |a>
+
+### CNOT 
+
+Controlled NOT CNOT(data, control).
+
+The matrix applies a change in the state inverting the state of data qubit if the state of control qubit is |1>
+
 ## Syntax
 
 The following is the BNF syntax of qu language
