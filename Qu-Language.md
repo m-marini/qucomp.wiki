@@ -304,14 +304,17 @@ T(0) * |1>; // (0.70710677 + 0.70710677 i) |1>
 ```QU
 SWAP(0, 1);
 /*
+[ 1.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 1.0, 0.0
+  0.0, 1.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 1.0 ]
 */
 ```
-The matrix applies a change in the state swapping the state of two qubits so
-SWAP(0, 1) * (|a> x |b) = |b> x |a>
+The matrix applies a change in the state swapping the state of two qubits so `SWAP(0, 1) * (|a> x |b) = |b> x |a>`
 
-### CNOT 
+### CNOT Control NOT
 
-Controlled NOT CNOT(data, control).
+CNOT(data, control) Control NOT .
 ```qu
 CNOT(0, 1);
 /*
@@ -322,7 +325,7 @@ CNOT(0, 1);
 */
 ```
 
-The matrix applies a change in the state inverting the state of data qubit if the state of control qubit is |1> so if right qubit 0 is the data and left qubit 1 is the control we have
+The matrix applies a change in the state inverting the state of data qubit if the state of control qubit is `|1>` so if right qubit 0 is the data and left qubit 1 is the control we have
 ```qu
 CNOT(0, 1) * (|0> x |0>); // |0> x |0>
 CNOT(0, 1) * (|0> x |1>); // |0> x |1>
@@ -330,13 +333,104 @@ CNOT(0, 1) * (|1> x |0>); // |1> x |1>
 CNOT(0, 1) * (|1> x |1>); // |1> x |0>
 ```
 
-### CCNOT Torffoli Gate
+### CCNOT Toffoli Gate
 
 CCNOT(data, control, control) Control control NOT or Toffoli gate.
-This is a three bit gate.
+This is a three bits gate.
+```qu
+CCNOT(0, 1, 2);
+/*
+[ 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+  0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0
+  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0
+  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 ]*/
+```
 
-The matrix applies a change in the state inverting the state of data qubit if both the control bit states are |1>
+The matrix applies a change in the state inverting the state of data qubit if both the control bits states are |1>
 
+```qu
+CCNOT(0, 1, 2) * (|0> x |0> x |0>); // |0> x |0> x |0>
+CCNOT(0, 1, 2) * (|0> x |0> x |1>); // |0> x |0> x |1>
+// ...
+CCNOT(0, 1, 2) * (|1> x |1> x |0>); // |1> x |1> x |1>
+CCNOT(0, 1, 2) * (|1> x |1> x |1>); // |1> x |1> x |0>
+```
+
+### Circuit composition
+
+Now we have all the elements to compose quantum circuits
+
+The circuits are composed through multiplication following the order of application of the gates from right to left of the transformation matrices.
+
+So if we wanted to apply an H gate to bit 0 followed by an X gate we would have the complete transformation matrix given by `X(0) * H(0)`.
+
+```qu
+X(0) * H(0);
+/*
+[ 0.70710677, -0.70710677
+  0.70710677,  0.70710677 ]
+*/
+```
+
+### Implicit matrix extension
+
+To simplify the syntax of expressions, the dimensions of matrices are implicitly extended when necessary.
+
+The extension rules are made keeping in mind that the algebra must remain valid after the extension.
+
+The row (bra) and column (ket) matrices are extended while keeping the addition operations valid, then they are extended by adding zero-valued elements.
+
+```qu
+|0> + |3>;
+/*
+| 1 | + | 0 | = | 1 | + | 0 | = | 1 |
+| 0 |   | 0 |   | 0 |   | 0 |   | 0 |
+        | 0 |   | 0 |   | 0 |   | 0 |
+        | 1 |   | 1 |   | 0 |   | 1 |
+*/
+```
+
+The square matrices are extended while keeping the transformation operations of the additional qubits valid, and then they are extended by left-multiplying vectorially by the identity matrix of size equal to the number of missing qubit states.
+
+```qu
+Z(0) * X(1);
+/*
+(I(1) x Z(0) * H(1))
+
+| 1  0 | * | 0 0 1 0 | =
+| 0 -1 |   | 0 0 0 1 |
+           | 1 0 0 0 |
+           | 0 1 0 0 | 
+
+= ( | 1 0 | x | 1  0 | ) * | 0 0 1 0 |
+    | 0 1 |   | 0 -1 |     | 0 0 0 1 |
+                           | 1 0 0 0 |
+                           | 0 1 0 0 | 
+
+= | 1  0 0  0 | * | 0 0 1 0 |
+  | 0 -1 0  0 |   | 0 0 0 1 |
+  | 0  0 1  0 |   | 1 0 0 0 |
+  | 0  0 0 -1 |   | 0 1 0 0 |
+
+[ 0.0,  0.0, 1.0,  0.0
+  0.0,  0.0, 0.0, -1.0
+  1.0,  0.0, 0.0,  0.0
+  0.0, -1.0, 0.0,  0.0 ]
+*/
+```
+
+### Functions
+
+The language that implements the square root function of complex numbers;
+
+```qu
+sqrt(4); // 2.0
+sqrt(-1); // i
+```
 
 ## Syntax
 
