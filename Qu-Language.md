@@ -151,7 +151,6 @@ sim(2,2) + 2 * sim(1,3) + 3 * sim(0,2);
   0.0, 2.0, 0.0, 0.0 ]
 */
 ```
-By linearly combining the cell matrices it is possible to obtain any matrix.
 
 ### Antisymmetric Base Matrix
 
@@ -393,10 +392,10 @@ qubit1(1, 2);
 */
 ```
 
-The matrix is ​​used to extract only the states corresponding to the specific state of a given qubit.
+The matrices areis used to extract only the states corresponding to the specific state of a given qubit.
 
-This is useful for calculating the probability of a state of a given qubit in multi-qubit systems since
-the probability to have the i-th qubit to state |0> is `<a| * qubit0(1, n) * |a>`
+These are useful for calculating the probability of a state of a given qubit in multi-qubit systems since
+the probability to have the i-th qubit to state `|0>` is `<a| * qubit0(1, n) * |a>`
 
 ```qu
 let b0 = |0>;
@@ -474,7 +473,7 @@ Z(0) * X(1);
 
 ## Functions
 
-The language implements the several basic function
+The language implements several basic functions.
 
 ### Square Root
 
@@ -487,7 +486,7 @@ sqrt(-1); // i
 
 ### Normlisation
 
-`normalise(arg)` implement the normalization of argument returning an argument thats `|| arg || = 1`
+`normalise(arg)` implements the normalization of argument returning that `|| normalise(arg) || = 1`
 
 ```qu
 normalise(|0>+i*|1>); (0.70710677) |0> + (0.70710677 i) |1>
