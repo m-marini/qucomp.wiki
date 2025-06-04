@@ -602,6 +602,7 @@ The following is the BNF syntax of qu language
                   | "eps"
                   | "qubit0"
                   | "qubit1"
+                  | "normalise"
 
 <args-exp> ::= <exp>
              | <args-exp> "," <exp>
