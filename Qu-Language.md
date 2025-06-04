@@ -4,7 +4,7 @@ The language allows to define qubits, quantum gates and handle the linear algebr
 
 ## Qubit States
 
-Let's start from the expression of a single qubit, qu language uses the notation bra ket so the state of a qubit is defined by a ket
+Let's start from the expression of a 1-qubit, qu language uses the notation bra ket so the state of a qubit is defined by a ket
 
 ```qu
 let a = |0>;
@@ -12,7 +12,7 @@ let b = |1>;
 ```
 the command assigns the value `|0>` to the variable `a` and the value `|1>` to the variable `b`.
 
-The qu language define also the standard kets of a single qubit.
+The qu language define also the standard kets of a 1-qubit.
 ```qu
 /*
  * This is a comment
@@ -336,7 +336,7 @@ CNOT(0, 1) * (|1> x |1>); // |1> x |0>
 ### CCNOT Toffoli Gate
 
 CCNOT(data, control, control) Control control NOT or Toffoli gate.
-This is a three bits gate.
+This is a 3-qubits gate.
 ```qu
 CCNOT(0, 1, 2);
 /*
@@ -422,7 +422,7 @@ Now we have all the elements to compose quantum circuits
 
 The circuits are composed through multiplication following the order of application of the gates from right to left of the transformation matrices.
 
-So if we wanted to apply an H gate to bit 0 followed by an X gate we would have the complete transformation matrix given by `X(0) * H(0)`.
+So if we wanted to apply an H gate to qubit 0 followed by an X gate we would have the complete transformation matrix given by `X(0) * H(0)`.
 
 ```qu
 X(0) * H(0);
