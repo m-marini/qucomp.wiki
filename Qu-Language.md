@@ -481,11 +481,23 @@ Z(0) * X(1);
 
 ## Functions
 
-The language that implements the square root function of complex numbers;
+The language implements the several basic function
+
+### Square Root
+
+`sqrt(arg)` implements the square root function of complex numbers;
 
 ```qu
 sqrt(4); // 2.0
 sqrt(-1); // i
+```
+
+### Normlisation
+
+`normalise(arg)` implement the normalization of argument returning an argument thats `|| arg || = 1`
+
+```qu
+normalise(|0>+i*|1>); (0.70710677) |0> + (0.70710677 i) |1>
 ```
 
 ## Variables
