@@ -471,6 +471,27 @@ Z(0) * X(1);
 */
 ```
 
+The matrices are extended by zero fill using multiply operator `.`
+
+```qu
+Z(0) . X(1);
+/*
+
+| 1  0 | . | 0 0 1 0 | =
+| 0 -1 |   | 0 0 0 1 |
+           | 1 0 0 0 |
+           | 0 1 0 0 | 
+
+= ( | 1 0 0 0 | . | 0 0 1 0 |
+    | 0 1 0 0 |   | 0 0 0 1 |
+                  | 1 0 0 0 |
+                  | 0 1 0 0 | 
+
+[ 0.0,  0.0, 1.0,  0.0
+  0.0,  0.0, 0.0, -1.0 ]
+*/
+```
+
 ## Functions
 
 The language implements several basic functions.
