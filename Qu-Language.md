@@ -534,6 +534,7 @@ The following is the BNF syntax of qu language
 
 <multiply-exp> ::= <cross-exp>
                   | <multiply-exp> "*" <cross-exp>
+                  | <multiply-exp> "." <cross-exp>
                   | <multiply-exp> "/" <cross-exp>
 
 
